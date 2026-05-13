@@ -1,0 +1,165 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Auswertung 2025 erstellen",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				"${workspaceFolder}\\xml_artikel_auswertung.ps1",
+				"-InputDir",
+				"\\\\192.168.0.1\\daten\\AMSTRANSFER\\Ilafa Rechnungen\\2025",
+				"-OutputCsv",
+				"C:\\Users\\Christian\\Desktop\\artikel_auswertung_2025.csv"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "EXE Build xml auswertung",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-Command",
+				"Set-Location 'C:\\Users\\Christian\\GitHub\\ERAnalyse'; Set-PSRepository -Name 'PSGallery' -InstallationPolicy Trusted; if (-not (Get-Module -ListAvailable -Name ps2exe)) { Install-Module -Name ps2exe -Scope CurrentUser -Force -AllowClobber }; Import-Module ps2exe; Invoke-PS2EXE -InputFile 'C:\\Users\\Christian\\GitHub\\ERAnalyse\\xml_artikel_auswertung.ps1' -OutputFile 'C:\\Users\\Christian\\GitHub\\ERAnalyse\\xml_artikel_auswertung.exe' -Title 'XML Artikel Auswertung' -Description 'Aggregiert Artikel aus XML in CSV' -Product 'XML Artikel Auswertung' -Company 'ERAnalyse'"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "EXE Build noninteractive",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-Command",
+				"Set-Location 'C:\\Users\\Christian\\GitHub\\ERAnalyse'; [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; Install-PackageProvider -Name NuGet -MinimumVersion 2.8.5.201 -Scope CurrentUser -Force; Set-PSRepository -Name 'PSGallery' -InstallationPolicy Trusted; Install-Module -Name ps2exe -Scope CurrentUser -Force -AllowClobber; Import-Module ps2exe; Invoke-PS2EXE -InputFile 'C:\\Users\\Christian\\GitHub\\ERAnalyse\\xml_artikel_auswertung.ps1' -OutputFile 'C:\\Users\\Christian\\GitHub\\ERAnalyse\\xml_artikel_auswertung.exe' -Title 'XML Artikel Auswertung' -Description 'Aggregiert Artikel aus XML in CSV' -Product 'XML Artikel Auswertung' -Company 'ERAnalyse'"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "EXE Build ps2exe",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				"${workspaceFolder}\\_build_exe.ps1"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "EXE Fehlerdiagnose",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-Command",
+				"& 'C:\\Users\\Christian\\GitHub\\ERAnalyse\\xml_artikel_auswertung.exe' -InputDir '\\\\192.168.0.1\\daten\\AMSTRANSFER\\Ilafa Rechnungen\\2025\\2025-01-02' -OutputCsv 'C:\\Users\\Christian\\Desktop\\test_output.csv' 2>&1 | Out-String | Write-Host"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "EXE Build ps2exe",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				"${workspaceFolder}\\_build_exe.ps1"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "EXE Testlauf",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-Command",
+				"& 'C:\\Users\\Christian\\GitHub\\ERAnalyse\\xml_artikel_auswertung.exe' -InputDir '\\\\192.168.0.1\\daten\\AMSTRANSFER\\Ilafa Rechnungen\\2025\\2025-01-02' -OutputCsv 'C:\\Users\\Christian\\Desktop\\test_output.csv'; Write-Host \"Exit: $LASTEXITCODE\""
+			],
+			"isBackground": false
+		},
+		{
+			"label": "EXE Info",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-Command",
+				"$f = Get-Item 'C:\\Users\\Christian\\GitHub\\ERAnalyse\\xml_artikel_auswertung.exe'; Write-Host \"Groesse: $([math]::Round($f.Length/1KB)) KB, Datum: $($f.LastWriteTime)\""
+			],
+			"isBackground": false
+		},
+		{
+			"label": "EXE Build ps2exe",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				"${workspaceFolder}\\_build_exe.ps1"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "EXE Build ps2exe",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				"${workspaceFolder}\\_build_exe.ps1"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "EXE Build ps2exe",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				"${workspaceFolder}\\_build_exe.ps1"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "EXE Build ps2exe",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-Command",
+				"Stop-Process -Name 'xml_artikel_auswertung' -Force -ErrorAction SilentlyContinue; Start-Sleep -Seconds 1; & 'C:\\Users\\Christian\\GitHub\\ERAnalyse\\_build_exe.ps1'"
+			],
+			"isBackground": false
+		}
+	]
+}
